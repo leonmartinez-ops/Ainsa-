@@ -11,7 +11,7 @@ assert(css.includes('::view-transition{pointer-events:none}'),'Transition does n
 assert(!js.includes('event.preventDefault()'),'Navigation remains native');
 for(const file of ['index.html','productos/index.html','catalogo/index.html','nosotros/index.html','contacto/index.html','productos/ptr-cuadrado/index.html']){
  const page=fs.readFileSync(file,'utf8');
- const cssVersion='structure-20261112'; const jsVersion='structure-20261112';
+ const cssVersion='refresh-20261112'; const jsVersion='refresh-20261112';
  assert(page.includes(`main.css?v=${cssVersion}`),`CSS cache version: ${file}`);
  assert(page.includes(`app.js?v=${jsVersion}`),`JS cache version: ${file}`);
  assert(/<script[^>]*defer/.test(page),'Shared script deferred');

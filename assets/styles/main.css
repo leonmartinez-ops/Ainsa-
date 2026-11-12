@@ -784,3 +784,55 @@ body:not(.catalog-structured) .section-white:has(.materials-grid)>.shell{display
 .materials-grid.materials-grid-primary{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.material-card.material-card-primary{min-height:300px}.material-card.material-card-primary div{left:24px;right:24px;bottom:24px}.material-card.material-card-primary h3{font-size:1.65rem;line-height:1.05}.material-card.material-card-primary p{font-size:.9rem}.material-card.material-card-primary span{display:block;margin-top:16px;font-size:.8rem;font-weight:800}
 @media(max-width:760px){.materials-head{display:block}.materials-grid.materials-grid-primary{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.material-card.material-card-primary{min-height:240px}.material-card.material-card-primary div{left:16px;right:12px;bottom:18px}.material-card.material-card-primary h3{font-size:1.25rem}.material-card.material-card-primary p{font-size:.8rem}}
 @media(max-width:380px){.materials-grid.materials-grid-primary{grid-template-columns:1fr}.material-card.material-card-primary{min-height:230px}}
+
+/* Slider refinement: photographic sources, brand heading and no empty slide. */
+.hero-brands-content{position:relative;z-index:3;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.hero-brands-title{color:#fff;font-size:clamp(1.7rem,3vw,2.7rem);line-height:1;margin:0;text-align:center;letter-spacing:.03em}
+.hero-logo-grid{height:min(calc(100% - 65px),440px)!important;flex:1;min-height:0}
+.hero-slide.hero-photo-3{background-image:url('../images/steel-beams-photo.jpg')!important;background-position:70% center!important}
+.hero-slide.hero-photo-4{background-image:url('../images/steel-warehouse-photo.jpg')!important;background-position:65% center!important}
+.hero-slide.hero-photo-4::after{background:rgba(5,14,21,.15)!important}
+@media(max-width:760px){.hero-brands-content{gap:14px}.hero-brands-title{font-size:1.65rem}.hero-logo-grid{height:calc(100% - 44px)!important}.hero-slide.hero-photo-3{background-position:70% center!important}.hero-slide.hero-photo-4{background-position:62% center!important}}
+
+/* Clear service/quality pictograms with comfortable size. */
+.about-copy .value-list{gap:22px 18px}.about-copy .value-list span{grid-template-columns:44px minmax(0,1fr);gap:12px;line-height:1.4}.about-copy .value-list .ainsa-icon{width:42px;height:42px}
+@media(max-width:780px){.about-copy .value-list span{grid-template-columns:38px minmax(0,1fr);gap:10px}.about-copy .value-list .ainsa-icon{width:36px;height:36px}}
+/* Previously approved AÍNSA sheet-metal artwork, requested for quotation. */
+.conversion::before{inset:0;background-image:url('../images/banner-laminas-ainsa.webp');background-position:center;background-size:cover;filter:none;opacity:1}
+.conversion::after{background:linear-gradient(90deg,rgba(7,17,26,.12),rgba(7,17,26,.08) 60%,rgba(7,17,26,.15))}
+.conversion .shell{padding-left:0;grid-template-columns:minmax(0,1fr);gap:24px}
+.conversion .shell>div{max-width:660px}
+.conversion .button-row{justify-content:flex-start}
+@media(max-width:780px){.conversion::before{background-position:60% center}.conversion::after{background:rgba(7,17,26,.38)}}
+/* One solid orange matching the currently displayed AÍNSA header mark. */
+:root{--orange:#ffaf36;--gold:#ffaf36;--brand-orange:#ffaf36}
+.btn,.btn-primary,.btn-outline,.btn-dark,.site-nav .nav-quote,.mobile-quote{background:var(--brand-orange)!important;border-color:var(--brand-orange)!important;color:var(--ink)!important}
+.btn:hover,.btn:active,.site-nav .nav-quote:hover,.mobile-quote:hover{background:var(--brand-orange)!important;color:var(--ink)!important;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.btn:focus-visible,.nav-quote:focus-visible,.mobile-quote:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px var(--ink)}
+/* Preserve dark footer; use the same brand orange for its existing identity accents. */
+.site-footer{background:#101d28;color:#fff}
+.site-footer h2{color:var(--brand-orange)}
+.site-footer .footer-brand img{filter:brightness(0) saturate(100%) invert(75%) sepia(53%) saturate(1116%) hue-rotate(331deg) brightness(104%) contrast(101%);opacity:1}
+.site-footer a:hover{color:var(--brand-orange);text-decoration:underline;text-underline-offset:4px}
+.site-footer a:focus-visible{outline-color:var(--brand-orange)}
+
+/* Progressive movement, never a prerequisite for seeing or using content. */
+[data-reveal],[data-reveal].is-visible{opacity:1;transform:none;transition:none}
+@keyframes ainsa-enter{from{translate:0 14px}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .motion-entered{animation:ainsa-enter .55s cubic-bezier(.22,.61,.36,1) var(--entrance-delay,0ms) both}
+ .btn,.nav-quote,.mobile-quote{transition:transform .18s ease,box-shadow .18s ease}
+ .btn:active,.nav-quote:active,.mobile-quote:active{transform:translateY(1px) scale(.98)!important}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .material-card img,.specialty-card img{transition:transform .5s ease}
+ .material-card:hover img,.specialty-card:hover img{transform:scale(1.025)}
+}
+@media(max-width:760px){.btn:hover{transform:none}.motion-entered{animation-duration:.4s}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .motion-entered,[data-reveal]{translate:none!important;opacity:1!important}
+ .btn:hover,.btn:active,.nav-quote:active,.mobile-quote:active,.material-card img,.specialty-card img{transform:none!important}
+ .provider-track,.catalog-clean .catalog-copy{transform:none!important}
+}

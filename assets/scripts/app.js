@@ -57,13 +57,24 @@ menu?.addEventListener('click', () => {
 
 window.addEventListener('scroll', () => document.querySelector('[data-header]')?.classList.toggle('scrolled', scrollY > 24), {passive:true});
 
-const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-}), {threshold: .12});
-document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+// Content remains visible without scripts; observers only add a gentle entrance.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const revealTargets = document.querySelectorAll('[data-reveal], .material-card, .specialty-card, .value-list > span');
+if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('motion-entered', 'is-visible');
+      observer.unobserve(entry.target);
+    }
+  }), {threshold: .08});
+  revealTargets.forEach((el, i) => {
+    el.style.setProperty('--entrance-delay', `${(i % 3) * 55}ms`);
+    observer.observe(el);
+  });
+}
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!reduceMotion) {
+if (!reduceMotion && !matchMedia('(max-width: 760px)').matches) {
   const layers = document.querySelectorAll('[data-parallax]');
   const planes = document.querySelectorAll('[data-parallax-plane]');
   let ticking = false;
@@ -135,8 +146,10 @@ window.addEventListener('pageshow', closeMenu);
       dot.setAttribute('aria-current', i === active ? 'true' : 'false');
     });
   };
+  const motion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
   const start = () => {
     if (timer) clearInterval(timer);
+    if (motion.matches) return;
     timer = setInterval(() => show(active + 1), 5500);
   };
   dots.forEach((dot, i) => dot.addEventListener('click', () => {
@@ -150,6 +163,7 @@ window.addEventListener('pageshow', closeMenu);
       start();
     }
   });
+  motion.addEventListener?.('change', start);
   show(0);
   start();
 })();
@@ -165,14 +179,14 @@ window.addEventListener('pageshow', closeMenu);
     if (provider) {
       const r = provider.getBoundingClientRect();
       const p = Math.max(-1, Math.min(1, (r.top + r.height * .5 - vh * .5) / vh));
-      provider.style.setProperty('--provider-parallax', (p * -105).toFixed(1) + 'px');
+      provider.style.setProperty('--provider-parallax', (p * -30).toFixed(1) + 'px');
     }
     if (catalog) {
       const r = catalog.getBoundingClientRect();
       const p = Math.max(-1, Math.min(1, (r.top + r.height * .5 - vh * .5) / vh));
-      catalog.style.setProperty('--catalog-copy-parallax', (p * -18).toFixed(1) + 'px');
+      catalog.style.setProperty('--catalog-copy-parallax', (p * -10).toFixed(1) + 'px');
       catalog.style.setProperty('--catalog-motion-parallax', '0px');
-      catalog.style.setProperty('--catalog-image-parallax', (p * 82).toFixed(1) + 'px');
+      catalog.style.setProperty('--catalog-image-parallax', (p * 32).toFixed(1) + 'px');
     }
     ticking = false;
   };
