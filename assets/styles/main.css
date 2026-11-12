@@ -836,3 +836,9 @@ body:not(.catalog-structured) .section-white:has(.materials-grid)>.shell{display
  .btn:hover,.btn:active,.nav-quote:active,.mobile-quote:active,.material-card img,.specialty-card img{transform:none!important}
  .provider-track,.catalog-clean .catalog-copy{transform:none!important}
 }
+/* Keep slide-two heading and logo grid clear of the fixed navigation. */
+.hero-slide.hero-logo-collage{inset:0!important;padding:0!important}
+.hero-brands-content{position:absolute;inset:112px 30px 92px;width:auto;height:auto;gap:20px}
+.hero-brands-title{flex:0 0 auto}
+.hero-logo-grid{width:min(1050px,100%)!important;height:auto!important;flex:1;min-height:0;max-height:100%!important}
+@media(max-width:760px){.hero-brands-content{inset:92px 18px 80px;gap:14px}.hero-logo-grid{width:100%!important;height:auto!important}}
