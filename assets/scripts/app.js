@@ -82,22 +82,31 @@ if (!reduceMotion) {
 }
 
 const search = document.querySelector('[data-product-search]');
-const filterButtons = document.querySelectorAll('[data-filter]');
-let activeFilter = 'todos';
+const areaFilter = document.querySelector('[data-product-area]');
+const normalizeSearch = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const applyProductFilter = () => {
-  const term = (search?.value || '').toLowerCase().trim();
-  document.querySelectorAll('[data-product]').forEach(card => {
-    const matchesText = card.textContent.toLowerCase().includes(term);
-    const matchesFilter = activeFilter === 'todos' || card.dataset.category === activeFilter;
-    card.hidden = !(matchesText && matchesFilter);
+  if (!search) return;
+  const term = normalizeSearch(search.value.trim());
+  let count = 0;
+  document.querySelectorAll('[data-search-item]').forEach(card => {
+    const matches = normalizeSearch(card.textContent).includes(term) && (!areaFilter || areaFilter.value === 'todos' || card.dataset.category === areaFilter.value);
+    card.hidden = !matches;
+    if (matches) count++;
   });
+  const status = document.querySelector('[data-result-count]');
+  if (status) status.textContent = `${count} ${count === 1 ? 'producto encontrado' : 'productos encontrados'}`;
+  const empty = document.querySelector('[data-search-empty]');
+  if (empty) empty.hidden = count > 0;
 };
 search?.addEventListener('input', applyProductFilter);
-filterButtons.forEach(button => button.addEventListener('click', () => {
-  activeFilter = button.dataset.filter;
-  filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  applyProductFilter();
-}));
+areaFilter?.addEventListener('change', applyProductFilter);
+document.querySelector('[data-clear-search]')?.addEventListener('click', () => {
+  search.value = ''; if (areaFilter) areaFilter.value = 'todos'; applyProductFilter(); search.focus();
+});
+const closeMenu = () => { document.body.classList.remove('menu-open'); menu?.setAttribute('aria-expanded','false'); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
+document.querySelectorAll('.site-nav a').forEach(a => a.addEventListener('click', closeMenu));
+window.addEventListener('pageshow', closeMenu);
 
 // Page navigation stays native. Cross-document dissolves are defined in CSS.
 // No click interception, opacity reset, or artificial navigation delay.

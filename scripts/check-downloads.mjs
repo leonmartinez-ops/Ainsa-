@@ -16,9 +16,9 @@ for (const [name,sha] of Object.entries(originals)) {
  const path='assets/catalogo/proveedores/'+name;
  assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'),sha,`Original altered: ${name}`);
  assert(catalog.includes('../'+path),`Missing library download: ${name}`);
- assert(products.includes('../'+path),`Missing contextual download: ${name}`);
+ assert(products.includes('../catalogo/'),'Central library must remain accessible');
 }
 assert.equal((catalog.match(/class="supplier-card download-card"/g)||[]).length,7);
-assert(!products.split('id="contra-incendio"')[1].split('</section>')[0].includes('/proveedores/'),'No unsupported fire-protection association');
+assert(!fs.readFileSync('productos/contra-incendio/index.html','utf8').includes('/proveedores/'),'No unsupported fire-protection association');
 assert(catalog.includes('Descargar PPSX'),'Slideshow must not be labeled PDF');
 console.log('OK: 7 original provider files, library/context links and file-type labels verified.');

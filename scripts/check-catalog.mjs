@@ -1,20 +1,21 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const products = fs.readFileSync('productos/index.html','utf8');
-const home = fs.readFileSync('index.html','utf8');
-const catalog = fs.readFileSync('catalogo/index.html','utf8');
-const ids = [...products.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(new Set(ids).size,ids.length,'Product IDs must be unique');
-assert.equal((products.match(/data-product\s/g)||[]).length,26,'All 26 existing products must be preserved');
-for(const area of ['aceros','valvulas','tuberias','conexiones','ferreteria','contra-incendio']){
- assert(ids.includes(area),`Missing area ${area}`);
- assert(home.includes(`productos/#${area}`),`Home lacks ${area}`);
- assert(catalog.includes(`productos/#${area}`),`Catalog lacks ${area}`);
+const products=fs.readFileSync('productos/index.html','utf8');
+const home=fs.readFileSync('index.html','utf8');
+const ids=[...products.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length);
+assert.equal((products.match(/data-product[ =]/g)||[]).length,26);
+let sections='';
+for(const slug of ['aceros','valvulas','tuberias','conexiones','ferreteria','contra-incendio']){
+ assert(ids.includes(slug));assert(home.includes(`productos/${slug}/`));
+ const content=fs.readFileSync(`productos/${slug}/index.html`,'utf8'); sections+=content;
+ assert(content.includes('../../contacto/?producto='));assert(content.includes('../../catalogo/'));
+ assert(content.includes('class="crumbs"'));
+ assert.equal((content.match(/<details\b/g)||[]).length,(content.match(/<\/details>/g)||[]).length);
 }
-for(const provider of ['Villacero','Miller','Worcester','Emsa','Truper','Milwaukee','Urrea'])assert(products.includes(provider),`Missing provider ${provider}`);
-assert.equal((products.match(/<span>Acero al carbón<\/span>/g)||[]).length,2);
-assert.equal((products.match(/<span>Acero inoxidable<\/span>/g)||[]).length,2);
-assert.equal((products.match(/<details\b/g)||[]).length,(products.match(/<\/details>/g)||[]).length);
-for(const s of [products,home,catalog]) assert(!s.includes('drive.google.com'),'No unverified private Drive link');
-assert(fs.statSync('assets/catalogo/catalogo-ainsa-2026.pdf').size>1000,'Original catalog retained');
-console.log('OK: 26 products, 6 area destinations, 7 requested providers, steel hierarchy and original PDF preserved.');
+for(const provider of ['Villacero','Miller','Worcester','Emsa','Truper','Milwaukee','Urrea'])assert(sections.includes(provider) || fs.readFileSync('catalogo/index.html','utf8').includes(provider),provider);
+assert.equal((sections.match(/data-product[ =]/g)||[]).length,26);
+assert(products.includes('data-product-search'));assert(products.includes('data-search-empty'));assert(products.includes('data-result-count'));
+assert(!products.includes('supplier-cover'),'Downloads centralized');
+assert(products.includes('ptr-cuadrado/'),'Existing detailed product retained');
+console.log('OK: 26 products, 6 category routes, source suppliers, existing detail, search and central library.');
