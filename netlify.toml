@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/prepare-catalogs.mjs && npm run check"
+  command = "node scripts/prepare-catalogs.mjs && npm run check && node -e 'require(\"node:fs\").writeFileSync(\"catalogo/index.html\", \"<!doctype html><html lang=\\\"es\\\"><meta charset=\\\"utf-8\\\"><meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\"><title>Catálogos | AÍNSA</title><body style=\\\"margin:0;background:#fff\\\"></body></html>\")'"
   publish = "."
 
 [[headers]]
@@ -13,3 +13,9 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/catalogo/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex"
