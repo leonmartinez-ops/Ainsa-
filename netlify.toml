@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/prepare-catalogs.mjs && npm run check && node -e 'require(\"node:fs\").writeFileSync(\"catalogo/index.html\", \"<!doctype html><html lang=\\\"es\\\"><meta charset=\\\"utf-8\\\"><meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\"><title>Catálogos | AÍNSA</title><body style=\\\"margin:0;background:#fff\\\"></body></html>\")'"
+  command = "node scripts/prepare-catalogs.mjs && npm run check && node -e 'require(\"node:fs\").writeFileSync(\"catalogo/index.html\", \"<!doctype html><html lang=\\\"es\\\"><head><meta charset=\\\"utf-8\\\"><meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\"><title>Catálogos | AÍNSA</title></head><body style=\\\"margin:0;background:#fff;min-height:100vh;display:grid;place-items:center\\\"><img src=\\\"/assets/logos/ainsa-blanco.png\\\" alt=\\\"AÍNSA\\\" style=\\\"width:min(68vw,320px);height:auto;filter:brightness(0)\\\"></body></html>\")'"
   publish = "."
 
 [[headers]]
