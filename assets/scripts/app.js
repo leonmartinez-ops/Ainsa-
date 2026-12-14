@@ -132,6 +132,7 @@ window.addEventListener('pageshow', closeMenu);
   if (slides.length < 2) return;
   let active = 0;
   let timer = null;
+  let manual = false;
   const show = (index) => {
     active = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => slide.classList.toggle('is-active', i === active));
@@ -149,10 +150,11 @@ window.addEventListener('pageshow', closeMenu);
   const motion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches:false};
   const start = () => {
     if (timer) clearInterval(timer);
-    if (motion.matches) return;
+    if (motion.matches || manual || hero.matches(':hover, :focus-within')) return;
     timer = setInterval(() => show(active + 1), 5500);
   };
   dots.forEach((dot, i) => dot.addEventListener('click', () => {
+    manual = true;
     show(i);
     start();
   }));
@@ -163,6 +165,7 @@ window.addEventListener('pageshow', closeMenu);
       start();
     }
   });
+  for (const event of ['pointerenter','pointerleave','focusin','focusout']) hero.addEventListener(event, () => requestAnimationFrame(start));
   motion.addEventListener?.('change', start);
   show(0);
   start();

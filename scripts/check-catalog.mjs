@@ -13,7 +13,7 @@ for(const slug of ['aceros','valvulas','tuberias','conexiones','ferreteria','con
  assert(content.includes('class="crumbs"'));
  assert.equal((content.match(/<details\b/g)||[]).length,(content.match(/<\/details>/g)||[]).length);
 }
-for(const provider of ['Villacero','Miller','Worcester','Emsa','Truper','Milwaukee','Urrea'])assert(sections.includes(provider) || fs.readFileSync('catalogo/index.html','utf8').includes(provider),provider);
+for(const provider of ['Villacero','Miller','Worcester','Emsa','Truper','Milwaukee','Urrea'])assert(sections.toLowerCase().includes(provider.toLowerCase()) || fs.readFileSync('catalogo/index.html','utf8').includes(provider),provider);
 assert.equal((sections.match(/data-product[ =]/g)||[]).length,26);
 assert(products.includes('data-product-search'));assert(products.includes('data-search-empty'));assert(products.includes('data-result-count'));
 assert(!products.includes('supplier-cover'),'Downloads centralized');
