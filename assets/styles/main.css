@@ -874,3 +874,35 @@ body:not(.catalog-structured) .section-white:has(.materials-grid)>.shell{display
 
 /* URREA: original manufacturer artwork, centered in its red field. */
 .urrea-mark{width:min(176px,100%);height:63px;background:url("../logos/urrea-oficial-rojo.png") center / auto 150% no-repeat;border-radius:2px}
+
+/* 15 dic: centered brand alignment, eight specialty tiles and consistent product actions. */
+@media(min-width:761px){
+ .site-header .brand img{translate:0 -6px}
+ .materials-grid.eight-divisions,.specialty-grid.eight-divisions{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .materials-grid.eight-divisions .material-card{min-height:265px}
+ .materials-grid.eight-divisions .material-card h3{font-size:clamp(1.12rem,1.7vw,1.65rem);overflow-wrap:normal}
+}
+@media(max-width:760px){
+ .site-header .brand img{translate:0 -3px}
+ .materials-grid.eight-divisions,.specialty-grid.eight-divisions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .specialty-grid.eight-divisions .specialty-card{flex-direction:column}
+ .specialty-grid.eight-divisions .specialty-photo{width:100%;min-width:0;height:100px}
+}
+.hero-logo-collage img[src*="urrea-oficial-rojo"]{object-fit:contain}
+.product-actions{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.product-actions .btn{font-size:.73rem;letter-spacing:.035em;padding:10px 12px;min-height:38px;white-space:nowrap}
+.product-actions .advice-btn{background:transparent!important;border:1px solid #816034!important}
+.product-actions .advice-btn:hover,.product-actions .advice-btn:focus-visible{background:#ffaf36!important}
+.product-actions .card-catalog{max-width:100%;margin:0}
+.product-actions .card-catalog summary{display:inline-flex;cursor:pointer;list-style:none}
+.product-actions .card-catalog summary::-webkit-details-marker{display:none}
+.card-catalog-note{font-size:.8rem;line-height:1.45;color:var(--graphite);margin:8px 0 0;max-width:210px}
+.catalog-structured .product-card,.catalog-structured .supplier-card{display:flex;flex-direction:column}
+.catalog-structured .family-content .supplier-card img{width:min(155px,100%);height:56px;object-fit:contain;object-position:left center;margin-bottom:8px}
+.catalog-structured .family-content .supplier-card .urrea-mark{height:56px;object-position:left center}
+.directory-support .shell h2{font-size:clamp(1.3rem,2.4vw,2rem);margin:0 0 14px}
+.family-content{scroll-margin-top:85px}
+
+.catalog-brand-row{margin-top:26px}

@@ -16,7 +16,7 @@ for (const [name,sha] of Object.entries(originals)) {
  const path='assets/catalogo/proveedores/'+name;
  assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'),sha,`Original altered: ${name}`);
  assert(catalog.includes('../'+path),`Missing library download: ${name}`);
- assert(products.includes('../catalogo/'),'Central library must remain accessible');
+ assert(fs.readFileSync("assets/scripts/app.js","utf8").includes("/catalogo/"),"Keep existing isolated catalog route in navigation");
 }
 assert.equal((catalog.match(/class="supplier-card download-card"/g)||[]).length,7);
 assert(!fs.readFileSync('productos/contra-incendio/index.html','utf8').includes('/proveedores/'),'No unsupported fire-protection association');
