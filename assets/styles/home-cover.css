@@ -1,0 +1,23 @@
+/* Keep the opening carousel in place as the first content panel covers it.
+   The fixed navigation stays outside this local stacking context. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-scroll-cover {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-scroll-cover > .hero[data-hero-slider] {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+  }
+
+  .home-scroll-cover > .hero[data-hero-slider] ~ section {
+    position: relative;
+    z-index: 4;
+  }
+
+  .home-scroll-cover > .hero[data-hero-slider] + .section-white {
+    box-shadow: 0 -16px 40px rgba(5, 21, 30, .12);
+  }
+}
