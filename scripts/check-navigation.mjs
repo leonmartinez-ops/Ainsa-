@@ -9,9 +9,9 @@ assert(css.includes('@view-transition{navigation:none}'),'Reduced-motion opt-out
 assert(css.includes('::view-transition-old(root){animation:none;opacity:1;'),'Outgoing page stays visible');
 assert(css.includes('::view-transition{pointer-events:none}'),'Transition does not trap clicks');
 assert(!js.includes('event.preventDefault()'),'Navigation remains native');
-for(const file of ['index.html','productos/index.html','catalogo/index.html','nosotros/index.html','contacto/index.html','productos/ptr-cuadrado/index.html']){
+for(const file of ['index.html','productos/index.html','catalogo/index.html','nosotros/index.html','empresa/index.html','contacto/index.html','productos/ptr-cuadrado/index.html']){
  const page=fs.readFileSync(file,'utf8');
- const cssVersion=file==="catalogo/index.html"?"revision-20261211":"revision-20261215c"; const jsVersion=file==='catalogo/index.html'?'refresh-20261112':'revision-20261215c';
+ const cssVersion=file==="catalogo/index.html"?"revision-20261211":"revision-20261215c"; const jsVersion=file==='catalogo/index.html'?'refresh-20261112':'revision-20261215d';
  assert(page.includes(`main.css?v=${cssVersion}`),`CSS cache version: ${file}`);
  assert(page.includes(`app.js?v=${jsVersion}`),`JS cache version: ${file}`);
  assert(/<script[^>]*defer/.test(page),'Shared script deferred');
