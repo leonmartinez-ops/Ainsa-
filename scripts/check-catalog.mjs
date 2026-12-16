@@ -9,7 +9,7 @@ let sections='';
 for(const slug of ['aceros','valvulas','tuberias','conexiones','ferreteria','contra-incendio']){
  assert(ids.includes(slug));assert(home.includes(`productos/${slug}/`));
  const content=fs.readFileSync(`productos/${slug}/index.html`,'utf8'); sections+=content;
- assert(content.includes("Ver catálogo"));assert(content.includes("https://wa.me/528114982892?text=Asesor%C3%ADa"));
+ assert(!/>(?:\s*)Ver catálogos?(?:\s*)</iu.test(content), "No catalog CTA in product sections");assert(content.includes("https://wa.me/528114982892?text=Asesor%C3%ADa"));
  assert(content.includes('class="crumbs"'));
  assert.equal((content.match(/<details\b/g)||[]).length,(content.match(/<\/details>/g)||[]).length);
 }
@@ -17,7 +17,11 @@ for(const provider of ['Villacero','Miller','Worcester','Emsa','Truper','Milwauk
 assert.equal((sections.match(/data-product[ =]/g)||[]).length,27);
 assert(products.includes('data-product-search'));assert(products.includes('data-search-empty'));assert(products.includes('data-result-count'));
 assert(!products.includes('supplier-cover'),'Downloads centralized');
-assert(products.includes('ptr-cuadrado/'),'Existing detailed product retained');
+assert(fs.existsSync('productos/ptr-cuadrado/index.html'),'Existing detail route retained');
+for(const file of ['index.html',...fs.readdirSync('productos',{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name+'/index.html')]){
+ const page=fs.readFileSync('productos/'+file,'utf8');
+ assert(!/>\s*Ver catálogos?\s*</iu.test(page), `Catalog CTA removed from ${file}`);
+}
 console.log('OK: 26 products, 6 category routes, source suppliers, existing detail, search and central library.');
 for(const slug of ['mangueras','juntas-y-empaques']) {
  assert(ids.includes(slug));
