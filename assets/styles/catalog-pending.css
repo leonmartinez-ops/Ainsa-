@@ -1,0 +1,14 @@
+.btn.catalog-unavailable:disabled {
+  color:#495662;
+  background:#e9edf0;
+  border-color:#c8d0d7;
+  opacity:1;
+  transform:none;
+  box-shadow:none;
+  cursor:default;
+}
+.directory-hero .btn.catalog-unavailable:disabled {
+  color:#c8d0d7;
+  background:#263644;
+  border-color:#556470;
+}
