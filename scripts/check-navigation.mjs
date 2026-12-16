@@ -12,7 +12,7 @@ assert(!js.includes('event.preventDefault()'),'Navigation remains native');
 assert(!js.includes("'/catalogo/'") && !js.includes("resolve('catalogo/')"),'Catalog remains absent from shared navigation');
 for(const file of ['index.html','productos/index.html','catalogo/index.html','nosotros/index.html','empresa/index.html','contacto/index.html','productos/ptr-cuadrado/index.html']){
  const page=fs.readFileSync(file,'utf8');
- const cssVersion=file==="catalogo/index.html"?"revision-20261211":"revision-20261215c"; const jsVersion=file==='catalogo/index.html'?'refresh-20261112':'revision-20261215e';
+ const cssVersion=file==="catalogo/index.html"?"revision-20261211":"revision-20261215f"; const jsVersion=file==='catalogo/index.html'?'refresh-20261112':'revision-20261215f';
  assert(page.includes(`main.css?v=${cssVersion}`),`CSS cache version: ${file}`);
  assert(page.includes(`app.js?v=${jsVersion}`),`JS cache version: ${file}`);
  assert(/<script[^>]*defer/.test(page),'Shared script deferred');

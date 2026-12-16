@@ -922,3 +922,15 @@ body:not(.catalog-structured) .section-white:has(.materials-grid)>.shell{display
   .materials-grid.materials-grid-primary.eight-divisions .material-card-primary {min-height:230px!important}
   .materials-grid.materials-grid-primary.eight-divisions h3{font-size:clamp(.9rem,3.8vw,1.45rem)!important}
 }
+
+/* Decorative page progress; never intercepts clicks or affects header height. */
+.site-header > .header-scroll-progress {
+  position:absolute;
+  inset:auto 0 0;
+  height:2px;
+  z-index:4;
+  pointer-events:none;
+  background:#ffd34f;
+  transform-origin:left center;
+  transform:scaleX(0);
+}

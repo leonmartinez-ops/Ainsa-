@@ -24,6 +24,7 @@ if (header) {
         ${nav.map(([label, path]) => `<a href="${path === '/empresa/' ? path : resolve(path)}" ${current === path || (path !== '/' && current.startsWith(path)) ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
         <a class="nav-quote" href="https://wa.me/528114982892?text=Hola%20AINSA%2C%20quisiera%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener">COTIZAR</a>
       </nav>
+      <span class="header-scroll-progress" data-header-progress aria-hidden="true"></span>
     </header>`;
 }
 
@@ -54,7 +55,32 @@ menu?.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', String(open));
 });
 
-window.addEventListener('scroll', () => document.querySelector('[data-header]')?.classList.toggle('scrolled', scrollY > 24), {passive:true});
+const fixedHeader = header?.querySelector('[data-header]');
+const headerProgress = fixedHeader?.querySelector('[data-header-progress]');
+if (fixedHeader && headerProgress) {
+  let headerFrame = 0;
+  const paintHeader = () => {
+    headerFrame = 0;
+    const page = document.scrollingElement || document.documentElement;
+    const available = page.scrollHeight - page.clientHeight;
+    const y = page.scrollTop;
+    const fraction = available > 0 ? Math.min(1, Math.max(0, y / available)) : 0;
+    fixedHeader.classList.toggle('scrolled', y > 24);
+    headerProgress.style.transform = `scaleX(${fraction})`;
+  };
+  const queueHeader = () => {
+    if (!headerFrame) headerFrame = requestAnimationFrame(paintHeader);
+  };
+  window.addEventListener('scroll', queueHeader, {passive:true});
+  window.addEventListener('resize', queueHeader, {passive:true});
+  window.addEventListener('pageshow', queueHeader);
+  window.addEventListener('load', queueHeader, {once:true});
+  if ('ResizeObserver' in window) {
+    const headerLayoutObserver = new ResizeObserver(queueHeader);
+    headerLayoutObserver.observe(document.body);
+  }
+  queueHeader();
+}
 
 // Content remains visible without scripts; observers only add a gentle entrance.
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
