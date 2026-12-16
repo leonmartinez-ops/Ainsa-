@@ -906,3 +906,19 @@ body:not(.catalog-structured) .section-white:has(.materials-grid)>.shell{display
 .family-content{scroll-margin-top:85px}
 
 .catalog-brand-row{margin-top:26px}
+
+/* The legacy home grid used !important and overrode the eight-division rule. */
+.materials-grid.materials-grid-primary.eight-divisions {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) !important; gap:clamp(12px,1.6vw,22px) !important; overflow:visible;
+}
+.materials-grid.materials-grid-primary.eight-divisions .material-card-primary {min-width:0; min-height:clamp(245px,24vw,380px)!important}
+.materials-grid.materials-grid-primary.eight-divisions .material-card-primary img {min-height:0!important}
+.materials-grid.materials-grid-primary.eight-divisions h3 {font-size:clamp(1rem,2.05vw,2.2rem)!important;line-height:1.05;overflow-wrap:normal}
+.materials-grid.materials-grid-primary.eight-divisions .material-card-primary>div {left:clamp(12px,1.6vw,24px);right:clamp(12px,1.6vw,24px)}
+.division-photo-credit{font-size:.7rem;line-height:1.4;color:var(--graphite);margin:12px 0 18px}
+.division-photo-credit a{text-decoration:underline}
+@media(max-width:760px){
+  .materials-grid.materials-grid-primary.eight-divisions,.specialty-grid.eight-divisions {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .materials-grid.materials-grid-primary.eight-divisions .material-card-primary {min-height:230px!important}
+  .materials-grid.materials-grid-primary.eight-divisions h3{font-size:clamp(.9rem,3.8vw,1.45rem)!important}
+}
